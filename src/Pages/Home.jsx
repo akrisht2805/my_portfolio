@@ -24,7 +24,7 @@ const Home = () => {
                     </p>
 
                     <h1 className='mt-6 text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.035em] leading-[0.95] text-white'>
-                        Hi, I&apos;m <span className='text-blue-400'>Akrisht</span>.
+                        Hi, I&apos;m <span className='text-blue-400'>Akrisht</span>
                     </h1>
 
                     <p className='mt-6 max-w-xl text-lg md:text-xl text-zinc-300 leading-relaxed'>

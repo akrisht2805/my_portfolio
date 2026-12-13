@@ -15,7 +15,7 @@ const NavBar = () => {
         <nav className='sticky top-0 z-50 h-16 border-b border-zinc-800/80 bg-black/80 backdrop-blur-md'>
             <div className='max-w-6xl mx-auto h-full px-5 md:px-8 flex items-center justify-between'>
                 <a href='#home' className='font-display text-lg font-bold text-white tracking-tight'>
-                    Akrisht<span className='text-blue-400'>.</span>
+                    Akrisht Yadav<span className='text-blue-400'></span>
                 </a>
                 <button
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
