@@ -1,37 +1,32 @@
-import React from 'react';
-import portfolio from "../../Images/portfolio.png";
-import alternate from "../../Images/alternate.jpg";
+import { FiGithub } from 'react-icons/fi';
 
-const ProjectCard = (props) => {
+const ProjectCard = ({ details }) => {
   return (
-    <div key={props.details.id} className="relative flex flex-col my-6 bg-white shadow-sm border rounded-lg h-full w-full">
-      <div className="relative h-full m-2 overflow-hidden rounded-md">
-        <img src={props.details.id == 1 ? portfolio : alternate} alt="portfolio-image" />
-      </div>
-      <div className="p-4 h-full">
-        <h6 className="mb-2 text-slate-800 text-xl font-semibold">
-          {props.details.projectName}
-        </h6>
-        <ul className="mt-3 px-5 list-outside list-disc text-zinc-600 text-justify">
-          {
-            props.details.description?.map((item, index) => <li key={index}>
-              {item}
-            </li>)
-          }
-        </ul>
-      </div>
-      <div className="px-4 flex justify-between items-center pb-4 pt-0 ">
-        <h6>Tech Used: <span>{props.details.techUsed}</span></h6>
-        <div className='flex flex-row-reverse  gap-5'>
-          <button className="rounded-md bg-blue-600 py-2 px-4 border border-transparent text-center text-white transition-all shadow-md hover:shadow-lg focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none " type="button" onClick={() => { window.open(props.details.liveLink, "_blank"); }}>
-            GitHub
-          </button>
-          <button className="rounded-md bg-blue-600 py-2 px-4 border border-transparent text-center text-white transition-all shadow-md hover:shadow-lg focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" onClick={() => { window.open(props.details.liveLink, "_blank"); }}>
-            Live
-          </button>
+    <article className="flex flex-col h-full rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-colors hover:border-zinc-600">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h3 className="text-xl font-semibold text-white">{details.projectName}</h3>
+          <p className="text-sm text-zinc-400">{details.tagline}</p>
         </div>
+        <a
+          href={details.gitHubLink}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${details.projectName} on GitHub`}
+          className="grid place-items-center h-10 w-10 shrink-0 rounded-lg border border-zinc-800 text-zinc-300 transition-colors hover:text-white hover:border-zinc-500"
+        >
+          <FiGithub aria-hidden="true" />
+        </a>
       </div>
-    </div>
+      <ul className="mt-4 flex-1 space-y-2 pl-5 list-disc marker:text-blue-400 text-zinc-300 leading-relaxed">
+        {details.description?.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+      <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tech stack">
+        {details.tech?.map((t) =>
+          <li key={t} className="text-xs font-medium text-blue-200 bg-blue-400/10 border border-blue-400/20 rounded-md px-2 py-1">{t}</li>
+        )}
+      </ul>
+    </article>
   )
 }
 

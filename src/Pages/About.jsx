@@ -1,26 +1,48 @@
 import React from 'react'
+import { FiArrowUpRight } from 'react-icons/fi';
+import { RESUME_URL } from '../Components/socials';
+
+const facts = [
+    { value: '4+ yrs', label: 'building production backends' },
+    { value: '500+', label: 'LeetCode problems solved' },
+    { value: 'B.Tech', label: 'Computer Science & Engineering' },
+];
 
 const About = () => {
     return (
-        <div id='about' className='sm:w-8/12 min-h-screen pt-20 px-4 sm:px-0 mx-auto'>
+        <section id='about' className='max-w-6xl mx-auto px-5 md:px-8 py-24 md:py-32 grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16'>
+            <div>
+                <h2 className='section-title'>About</h2>
+                <dl className='mt-10 space-y-6'>
+                    {facts.map((f) =>
+                        <div key={f.label}>
+                            <dt className='sr-only'>{f.label}</dt>
+                            <dd className='font-display text-3xl font-bold text-white tabular-nums'>{f.value}</dd>
+                            <dd className='text-sm text-zinc-400'>{f.label}</dd>
+                        </div>
+                    )}
+                </dl>
+            </div>
 
-            <h1 className='bg-gradient-to-r  from-blue-400  to-red-400 bg-clip-text text-transparent text-6xl font-bold py-4'>Introduction</h1>
-
-            <p className='text-white text-base md:text-xl text-justify'>👨‍💻 Hi, I am an Associate Product Engineer at Cognologix Technologies Pvt Ltd with hands-on experience in <span className='text-blue-400'>full-stack web development, specializing in React, Java, and Spring boot.</span> I have successfully developed and deployed web applications such as the Allocation Management System, which optimized resource management and project delivery within my organization. With a solid foundation in <span className='text-blue-400'>data structures, algorithms, and low-level design</span>, I am adept at solving complex problems and collaborating with cross-functional teams to deliver high-quality software solutions. I hold a Bachelor of Technology in Computer Science and Engineering, and have <span className='text-blue-400'>solved over 500+ problems on Leetcode</span>, showcasing my proficiency in coding challenges🚀.</p>
-
-            <br></br>
-
-            <p className='text-white text-base md:text-xl text-justify'>🏞️Outside of coding, I have a passion for traveling and enjoy playing online games, which helps me maintain a balanced and dynamic lifestyle. On a different note, I'am also into photography📸.It is not just a hobby, I see it as a way to capture moments🎞️.</p>
-
-            <a href='https://drive.google.com/file/d/1EUNA0q3gcqBCX0kAfPzvVcBFHAkjgB3P/view?usp=drivesdk'>
-                <button className='text-white border-2 rounded-lg p-4 my-6 flex text-xl hover:border-blue-400 items-center'>View Resume
-                    <svg className="ml-4 w-4 h-4 text-white-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 8 14">
-                        <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 13 5.7-5.326a.909.909 0 0 0 0-1.348L1 1" />
-                    </svg>
-                </button>
-            </a>
-
-        </div>
+            <div className='max-w-[68ch] space-y-6 text-base md:text-lg text-zinc-300 leading-relaxed'>
+                <p>
+                    I am a Senior Software Engineer at Intraedge, working for Citizens Bank, where I build <span className='text-white font-medium'>event-driven Java/Spring Boot microservices with Kafka and RAG</span>. My AI-Assisted Vendor Notification System turns vendor outage notices into ServiceNow incidents automatically, cutting processing time by over 95% (2–3 days to under 1 hour).
+                </p>
+                <p>
+                    Before that I built <span className='text-white font-medium'>Xponent Power</span>, a solar awning and energy monitoring platform for RVs on AWS, and the Allocation Management System at Cognologix.
+                </p>
+                <p>
+                    With a solid foundation in <span className='text-white font-medium'>data structures, algorithms and low-level design</span>, I enjoy solving complex problems and working with cross-functional teams to ship high-quality software. I hold a B.Tech in Computer Science and Engineering and have solved 500+ problems on LeetCode.
+                </p>
+                <p>
+                    Outside of coding, I love traveling, play online games, and am into photography: for me it is a way to capture moments, not just a hobby.
+                </p>
+                <a href={RESUME_URL} target='_blank' rel='noreferrer' className='inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-5 py-3 font-semibold text-white transition-colors hover:border-zinc-400'>
+                    View resume
+                    <FiArrowUpRight aria-hidden='true' />
+                </a>
+            </div>
+        </section>
     )
 }
 

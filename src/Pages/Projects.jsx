@@ -4,16 +4,12 @@ import ProjectCard from '../Components/Projects/ProjectCard';
 
 const Projects = () => {
   return (
-    <div id='projects' className='pt-20 min-h-screen w-11/12 mx-auto'>
-      <h1 className='bg-gradient-to-r  from-blue-400  to-red-400 bg-clip-text text-transparent text-6xl font-bold text-center pb-10 mt-5' >Projects</h1>
-      <div className='grid grid-cols-1 lg:grid-cols-3 gap-4 items-center justify-center  min-h-full'>
-        {
-          data?.map((items, index) =>
-              <ProjectCard details={items} />
-          )
-        }
+    <section id='projects' className='max-w-6xl mx-auto px-5 md:px-8 py-24 md:py-32'>
+      <h2 className='section-title'>Side projects</h2>
+      <div className='mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
+        {data?.map((items) => <ProjectCard key={items.id} details={items} />)}
       </div>
-    </div>
+    </section>
   )
 }
 

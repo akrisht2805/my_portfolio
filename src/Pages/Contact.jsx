@@ -41,10 +41,14 @@ const Contact = () => {
     e.preventDefault()
     if (validateForm(formData)) {
 
-      const requestObj = {};
-      requestObj.from_name = formData.name;
-      requestObj.from_email = formData.email;
-      requestObj.message = formData.message;
+      // keys match the EmailJS "Contact Us" template: {{name}}, {{email}}, {{title}}, {{message}}, {{time}}
+      const requestObj = {
+        name: formData.name,
+        email: formData.email,
+        title: `Portfolio message from ${formData.name}`,
+        message: formData.message,
+        time: new Date().toLocaleString(),
+      };
 
       let serviceId = import.meta.env.VITE_SERVICE_ID;
       let templateId = import.meta.env.VITE_TEMPLATE_ID;
@@ -54,33 +58,33 @@ const Contact = () => {
       emailjs
         .send(serviceId, templateId, requestObj, publicKey)
         .then(() => {
-          console.log("OK");
           setFormData(() => ({ name: "", email: "", message: "" }));
           notify();
         })
         .catch((err) => {
-          console.log(err);
+          console.error(err);
+          toast.error("Couldn't send your message. Please try again or reach me on LinkedIn.");
         }).finally(() => {
           setIsLoading(false);
         })
 
-    } else {
-      console.log("Form is not valid!")
     }
   }
 
   return (
-    <div id='contact' className='pt-20 min-h-screen'>
-      <ToastContainer />
-      <div className='sm:w-4/12 p-4 sm:p-0 mx-auto flex flex-col' >
-        <h6 className='text-white mt-10'>REACH OUT TO ME</h6>
-        <h1 className='bg-gradient-to-r from-blue-400 to-red-400 bg-clip-text text-transparent text-6xl font-bold'>Contact</h1>
+    <section id='contact' className='max-w-6xl mx-auto px-5 md:px-8 py-24 md:py-32 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16'>
+      <div>
+        <ToastContainer theme='dark' />
+        <h2 className='section-title'>Let&apos;s talk</h2>
+        <p className='mt-4 max-w-sm text-lg text-zinc-300'>Hiring for backend or platform work, or want to chat about Kafka and Spring Boot? Send a message.</p>
+      </div>
+      <div>
 
-        <form onSubmit={handleOnSubmit} className='my-4'>
-          <div className='mb-3'>
-            <label htmlFor='name' className='text-white'>Your Name <span className='text-red-500'>*</span></label>
+        <form onSubmit={handleOnSubmit} noValidate>
+          <div className='mb-4'>
+            <label htmlFor='name' className='block mb-1.5 text-sm font-medium text-zinc-200'>Your Name <span className='text-red-400' aria-hidden='true'>*</span></label>
             <input
-              className='h-10 w-full p-2 rounded-lg'
+              className='h-11 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-white placeholder:text-zinc-400 transition-colors focus:border-blue-400 focus:outline-none'
               id='name'
               type='text'
               name='name'
@@ -88,12 +92,12 @@ const Contact = () => {
               placeholder='Enter your name'
               onChange={handleOnChange}
             />
-            {formError.name && <span className='text-red-500 text-sm'>Enter a valid name!</span>}
+            {formError.name && <span className='mt-1 block text-red-400 text-sm'>Enter a valid name!</span>}
           </div>
-          <div className='mb-3'>
-            <label htmlFor='email' className='text-white' >Your Email <span className='text-red-500'>*</span></label>
+          <div className='mb-4'>
+            <label htmlFor='email' className='block mb-1.5 text-sm font-medium text-zinc-200'>Your Email <span className='text-red-400' aria-hidden='true'>*</span></label>
             <input
-              className='h-10 w-full p-2 rounded-lg'
+              className='h-11 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-white placeholder:text-zinc-400 transition-colors focus:border-blue-400 focus:outline-none'
               id='email'
               type='email'
               name='email'
@@ -101,32 +105,31 @@ const Contact = () => {
               placeholder='Ex: xyz@gmail.com'
               onChange={handleOnChange}
             />
-            {formError.email && <span className='text-red-500 text-sm'>Enter a valid email!</span>}
+            {formError.email && <span className='mt-1 block text-red-400 text-sm'>Enter a valid email!</span>}
           </div>
-          <div>
-            <label htmlFor='message' className='text-white'>Your Message <span className='text-red-500'>*</span></label>
+          <div className='mb-6'>
+            <label htmlFor='message' className='block mb-1.5 text-sm font-medium text-zinc-200'>Your Message <span className='text-red-400' aria-hidden='true'>*</span></label>
             <textarea
-              className='w-full p-2 rounded-lg'
-              rows={10}
+              className='py-2 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-white placeholder:text-zinc-400 transition-colors focus:border-blue-400 focus:outline-none'
+              rows={7}
               id='message'
               name='message'
               value={formData.message}
               placeholder='Do you have anything to say?'
               onChange={handleOnChange}
             />
-            {formError.message && <span className='text-red-500 text-sm'>Enter message with minimum 100 characters!</span>}
+            {formError.message && <span className='mt-1 block text-red-400 text-sm'>Enter message with minimum 100 characters!</span>}
           </div>
-          <br />
           <button
             type='submit'
-            className='text-white bg-blue-700 px-6 py-3 rounded-lg hover:bg-blue-500 disabled:bg-blue-300'
+            className='inline-flex items-center gap-2 rounded-lg bg-blue-400 px-6 py-3 font-semibold text-black transition-colors hover:bg-blue-300 disabled:opacity-50 disabled:cursor-not-allowed'
             disabled={Object.values(formError).some(error => error)}
           >
-            {isLoading ? <BiLoader /> : "Send"}
+            {isLoading ? <><BiLoader className='animate-spin' aria-hidden='true' /> Sending</> : "Send message"}
           </button>
         </form>
       </div>
-    </div>
+    </section>
   )
 };
 

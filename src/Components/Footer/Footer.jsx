@@ -1,60 +1,26 @@
 import React from 'react'
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { IoLogoInstagram } from 'react-icons/io';
-import { SiLeetcode } from 'react-icons/si';
+import { socials } from '../socials';
 
 const Footer = () => {
-
-    const handleSocialMedia = (type) => {
-        let url = "";
-        if (type === "linkedIn") {
-            url = "https://www.linkedin.com/in/akrisht-yadav/";
-        } else if (type === "instagram") {
-            url = "https://www.instagram.com/stunner_akrisht/";
-        } else if (type === "github") {
-            url = "https://github.com/akrisht2805";
-        } else if (type === "leetcode") {
-            url = "https://leetcode.com/u/akrisht2805/";
-        }
-
-        window.open(url, "_blank");
-    };
-
     return (
-        <div className='bg-zinc-600 min-h-[40vh] flex flex-col justify-evenly'>
-            <div className='flex flex-col sm:flex-row justify-center gap-10 sm:gap-96 p-12'>
-                <div className='sm:w-[30vw]'>
-                    <h1 className='text-white text-3xl my-2' >AKRISHT YADAV</h1>
-                    <p className='text-white' >A full stack developer with a strong grasp of programming, teamwork, and problem-solving skills!</p>
+        <footer className='border-t border-zinc-800'>
+            <div className='max-w-6xl mx-auto px-5 md:px-8 py-12 flex flex-col md:flex-row md:items-end justify-between gap-8'>
+                <div>
+                    <p className='font-display text-2xl font-bold text-white'>Akrisht Yadav</p>
+                    <p className='mt-2 max-w-md text-zinc-400'>Senior Software Engineer building event-driven Java / Spring Boot microservices.</p>
                 </div>
-                <div className='sm:w-[30vw]'>
-                    <h1 className='text-white text-3xl my-2'>SOCIAL</h1>
-                    <div className='flex '>
-                        <FaLinkedinIn
-                            className=" text-white text-[30px] mr-2  cursor-pointer hover:text-blue-400"
-                            onClick={() => handleSocialMedia("linkedIn")}
-                        />
-                        <IoLogoInstagram
-                            className=" text-white text-[30px] mx-2  cursor-pointer hover:text-blue-400"
-                            onClick={() => handleSocialMedia("instagram")}
-                        />
-                        <FaGithub
-                            className=" text-white text-[30px] mx-2 cursor-pointer hover:text-blue-400"
-                            onClick={() => handleSocialMedia("github")}
-                        />
-                        <SiLeetcode
-                            className=" text-white text-[30px] ml-2  cursor-pointer hover:text-blue-400"
-                            onClick={() => handleSocialMedia("leetcode")}
-                        />
-                    </div>
-                </div>
-
+                <ul className='flex gap-1'>
+                    {socials.map(({ name, url, Icon }) =>
+                        <li key={name}>
+                            <a href={url} target='_blank' rel='noreferrer' aria-label={name} className='grid place-items-center h-11 w-11 rounded-lg text-zinc-400 transition-colors hover:text-white hover:bg-zinc-900'>
+                                <Icon className='text-xl' aria-hidden='true' />
+                            </a>
+                        </li>
+                    )}
+                </ul>
             </div>
-            <div>
-                <hr className='w-11/12 mx-auto' />
-                <p className='p-8 text-white text-center'> &#169;copyright 2024, <span className='italic'>Made by <span className='underline'>Akrisht Yadav!</span></span> </p>
-            </div>
-        </div>
+            <p className='max-w-6xl mx-auto px-5 md:px-8 pb-10 text-sm text-zinc-400'>© {new Date().getFullYear()} Akrisht Yadav</p>
+        </footer>
     )
 }
 

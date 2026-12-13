@@ -1,55 +1,48 @@
 import React, { useState } from 'react';
-import { MdMenu } from 'react-icons/md';
+import { MdMenu, MdClose } from 'react-icons/md';
+
+const tabs = [
+    { tabName: "About", link: "#about" },
+    { tabName: "Experience", link: "#experience" },
+    { tabName: "Projects", link: "#projects" },
+    { tabName: "Contact", link: "#contact" },
+];
 
 const NavBar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const tabs = [
-        { id: 0, tabName: "Home", link: "#home" },
-        { id: 1, tabName: "About", link: "#about" },
-        { id: 2, tabName: "Projects", link: "#projects" },
-        { id: 3, tabName: "Experience", link: "#experience" },
-        { id: 4, tabName: "Contact", link: "#contact" },
-    ];
-
-    const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen);
-    };
-
     return (
-        <nav className='sticky top-0 bg-zinc-500 z-50'>
-            <div className='flex justify-between items-center px-4 py-2 md:hidden'>
-                <button
-                    onClick={toggleMenu}
-                    className='text-white text-xl font-bold'
-                    aria-label="Toggle menu"
-                >
-                    <MdMenu className='h-10 w-10' />
-                </button>
-                <a href='#home'>
-                    <button
-                        className='text-white text-xl font-bold border-2 rounded-full p-1'
-                        aria-label="Toggle menu"
-                    >
-                        AY
-                    </button>
+        <nav className='sticky top-0 z-50 h-16 border-b border-zinc-800/80 bg-black/80 backdrop-blur-md'>
+            <div className='max-w-6xl mx-auto h-full px-5 md:px-8 flex items-center justify-between'>
+                <a href='#home' className='font-display text-lg font-bold text-white tracking-tight'>
+                    Akrisht<span className='text-blue-400'>.</span>
                 </a>
-            </div>
-            <ul className={`flex flex-col md:flex-row items-center justify-between md:w-6/12 mx-auto p-2 ${isMenuOpen ? 'block' : 'hidden md:flex'}`}>
-                {tabs.map((tab, index) => (
-                    <li key={index} className='text-white group hover:text-blue-400 w-full md:w-auto'>
-                        <a
-                            className='block m-2 text-lg group text-center'
-                            href={tab.link}
-                            onClick={() => setIsMenuOpen(false)}
-                        >
-                            <button className='border-b-4 border-zinc-500  group-hover:border-b-4 px-2 group-hover:border-blue-400'>
+                <button
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    className='md:hidden text-white p-2 -mr-2'
+                    aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={isMenuOpen}
+                    aria-controls='nav-links'
+                >
+                    {isMenuOpen ? <MdClose className='h-7 w-7' /> : <MdMenu className='h-7 w-7' />}
+                </button>
+                <ul
+                    id='nav-links'
+                    className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex absolute md:static top-16 inset-x-0 flex-col md:flex-row gap-1 md:gap-2 border-b md:border-0 border-zinc-800 bg-black md:bg-transparent p-4 md:p-0`}
+                >
+                    {tabs.map((tab) => (
+                        <li key={tab.link}>
+                            <a
+                                className='block rounded-md px-3 py-2 text-zinc-300 transition-colors hover:text-white hover:bg-zinc-900'
+                                href={tab.link}
+                                onClick={() => setIsMenuOpen(false)}
+                            >
                                 {tab.tabName}
-                            </button>
-                        </a>
-                    </li>
-                ))}
-            </ul>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
         </nav>
     );
 };

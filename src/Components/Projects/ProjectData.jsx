@@ -1,38 +1,74 @@
+const GH = 'https://github.com/akrisht2805';
+
 export const data = [
     {
-        'id': 2,
-        'projectName': 'Library Management System',
+        'id': 1,
+        'projectName': 'Deploy React Apps',
+        'tagline': 'A Vercel-style deployment platform',
         'description': [
-            "Developed a Library Management Backend Application with CRUD functionality for users and books.",
-            "Manages user and books easily.",
-            "Utilized MySQL database for efficient data storage and retrieval."
+            "Upload service clones a GitHub repo with JGit, uploads its files to AWS S3 and queues a build job in Redis.",
+            "Deploy service consumes the Redis build queue, pulls the source from S3 and runs the npm install and build steps.",
+            "React front end to submit a repository URL and start a deployment.",
         ],
-        'techUsed': "goLang, sql",
-        'gitHubLink': "https://github.com/akrisht2805/A-Library-Application",
-        'liveLink': 'https://github.com/akrisht2805/A-Library-Application',
+        'tech': ['Java', 'Spring Boot', 'Redis', 'AWS S3', 'JGit', 'React'],
+        'gitHubLink': `${GH}/Deploy-React-Apps`,
     },
     {
-        'id': 1,
-        'projectName': 'Portfolio',
+        'id': 2,
+        'projectName': 'PulseReviewScraper',
+        'tagline': 'SaaS product review scraper',
         'description': [
-            "Developed a responsive web application with a dynamic, user-friendly interface.",
-            "Implemented reusable components and efficient state management for improved performance.",
-            "Designed a consistent, visually appealing UI adaptable to various devices and screen sizes.",
+            "Spring Boot service that scrapes G2 reviews for a company within a date range and returns structured JSON.",
+            "Uses Selenium WebDriver to handle JavaScript-rendered pages.",
+            "Built so new sources such as Capterra or Trustpilot can be added easily.",
         ],
-        'techUsed': "React.js, Tailwind",
-        'gitHubLink': "#home",
-        'liveLink': '#home',
+        'tech': ['Java', 'Spring Boot', 'Selenium', 'REST'],
+        'gitHubLink': `${GH}/ReviewScrapper`,
     },
     {
         'id': 3,
-        'projectName': 'Blog WebSite',
+        'projectName': 'Expense Tracker API',
+        'tagline': 'Expense management REST API',
         'description': [
-            "Design a blog web page where I can share thoughts, problems, solutions and overall progress.",
-            "The search option allows the user to see all the matching results related to words and types of blogs.",
-            "On this website we will post new blogs which will be stored on MongoDB Atlas."
+            "User registration and login, plus full CRUD for expenses with category, amount and date.",
+            "Totals by date range, category summaries and monthly expense reports.",
+            "Global exception handling and service-layer unit tests with JUnit and Mockito.",
         ],
-        'techUsed': "React.js, Node.js, Express.js, MongoDb",
-        'gitHubLink': "#home",
-        'liveLink': '#home',
+        'tech': ['Java', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'JUnit', 'Mockito'],
+        'gitHubLink': `${GH}/Expense-Tracker`,
+    },
+    {
+        'id': 4,
+        'projectName': 'Hospital Management API',
+        'tagline': 'Patients, doctors and appointment booking',
+        'description': [
+            "REST API to register and manage patients and list doctors by specialization.",
+            "Shows a doctor's free time slots for a date and books appointments only when the slot is available.",
+            "Layered controller, service and repository design with DTOs and a global exception handler.",
+        ],
+        'tech': ['Java', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'Lombok'],
+        'gitHubLink': `${GH}/HospitalManagement`,
+    },
+    {
+        'id': 5,
+        'projectName': 'Library Management System',
+        'tagline': 'Library backend in Go',
+        'description': [
+            "Backend application with CRUD operations for users and books.",
+            "Uses MySQL for data storage and retrieval.",
+        ],
+        'tech': ['Go', 'MySQL', 'REST'],
+        'gitHubLink': `${GH}/A-Library-Application`,
+    },
+    {
+        'id': 6,
+        'projectName': 'Portfolio',
+        'tagline': 'This website',
+        'description': [
+            "Responsive personal site built with reusable React components.",
+            "Styled with Tailwind CSS and self-hosted fonts, with a working contact form through EmailJS.",
+        ],
+        'tech': ['React', 'Tailwind CSS', 'Vite'],
+        'gitHubLink': `${GH}/my_portfolio`,
     },
 ]

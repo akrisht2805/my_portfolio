@@ -9,12 +9,12 @@ import Footer from './Components/Footer/Footer';
 
 const App = () => {
   return (
-    <div className='bg-black' >
+    <div className='bg-black min-h-screen'>
       <NavBar />
       <Home />
       <About />
-      <Projects />
       <Experience />
+      <Projects />
       <Contact />
       <Footer />
     </div>

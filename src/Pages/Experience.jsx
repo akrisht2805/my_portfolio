@@ -5,14 +5,14 @@ import { data } from '../Components/Experience/experienceData';
 const Experience = () => {
 
   return (
-    <div id='experience' className='pt-20 min-h-screen w-11/12 mx-auto'>
-      <h1 className='bg-gradient-to-r  from-blue-400  to-red-400 bg-clip-text text-transparent text-6xl font-bold text-center pb-10 mt-8' >Experience</h1>
+    <section id='experience' className='max-w-6xl mx-auto px-5 md:px-8 py-24 md:py-32'>
+      <h2 className='section-title mb-12'>Experience</h2>
       {
-        data?.map((items, index) =>
-            <ExperienceCard details={items} />
+        data?.map((items) =>
+            <ExperienceCard key={items.id} details={items} />
         )
       }
-    </div>
+    </section>
   )
 }
 
