@@ -1,4 +1,5 @@
 import React from 'react';
+import CountUp from '../CountUp';
 
 const ExperienceCard = ({ details }) => {
     return (
@@ -22,7 +23,7 @@ const ExperienceCard = ({ details }) => {
                 {details.metrics?.map((m) =>
                     <div key={m.label} className='bg-zinc-950 p-5'>
                         <dt className='sr-only'>{m.label}</dt>
-                        <dd className='font-display text-4xl font-bold text-blue-400 tabular-nums'>{m.value}</dd>
+                        <dd className='font-display text-4xl font-bold text-blue-400 tabular-nums'><CountUp value={m.value} /></dd>
                         <dd className='mt-1 text-sm text-zinc-400'>{m.label}</dd>
                     </div>
                 )}

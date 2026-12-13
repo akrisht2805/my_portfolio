@@ -1,6 +1,7 @@
 import React from 'react'
 import { FiArrowUpRight } from 'react-icons/fi';
 import { RESUME_URL } from '../Components/socials';
+import CountUp from '../Components/CountUp';
 
 const facts = [
     { value: '4+ yrs', label: 'building production backends' },
@@ -17,7 +18,7 @@ const About = () => {
                     {facts.map((f) =>
                         <div key={f.label}>
                             <dt className='sr-only'>{f.label}</dt>
-                            <dd className='font-display text-3xl font-bold text-white tabular-nums'>{f.value}</dd>
+                            <dd className='font-display text-3xl font-bold text-white tabular-nums'><CountUp value={f.value} /></dd>
                             <dd className='text-sm text-zinc-400'>{f.label}</dd>
                         </div>
                     )}
